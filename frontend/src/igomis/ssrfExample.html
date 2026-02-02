@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo de vulnerabilidad SSRF</title>
+  <!-- Agrega estilos con bootstrap-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../style.css">
+  <script src="navigation.js"></script>
+  <script src="security.js"></script>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="../index.html">Seguridad Web</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="../index.html">Inicio</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              SSRF
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="../ssrf01.html">Ejemplo01</a></li>
+              <li><a class="dropdown-item" href="#">Opción 2</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="#">Opción 3</a></li>
+              <li><a class="dropdown-item" href="./ssrfExample.html">Ignacio Gomis Lli</a></li>
+              <li><a class="dropdown-item" href="./sqlInjectionExample.html">Ignacio Gomis Lli 2</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Copilot: Describe como en la media digital se ha hecho popular el mostrar previsualizaciones de otras páginas en el sitio web-->
+  <main>
+    <article>
+      <h1>Previsualizaciones de enlaces en la web moderna</h1>
+      <p> En la mayoría de medios digitales actuales se ha vuelto muy común que, al compartir o enlazar una página,
+        el propio sitio muestre una pequeña previsualización del contenido de destino. Plataformas como redes
+        sociales, servicios de mensajería o blogs generan automáticamente tarjetas con el título, una imagen
+        destacada y un breve resumen de la página enlazada. Esta funcionalidad mejora la experiencia de usuario,
+        ya que permite hacerse una idea rápida de adónde lleva el enlace sin necesidad de abrirlo, y hace que
+        la navegación resulte más visual e intuitiva.
+      </p>
+      <p> Para conseguirlo, muchas aplicaciones delegan en el servidor la tarea de visitar la URL proporcionada,
+        extraer metadatos como el <code>&lt;title&gt;</code> o las etiquetas <code>og:*</code>, y devolver esa
+        información al cliente en forma de “preview”. Aunque a primera vista parece una característica inocente
+        y puramente estética, su implementación descuidada puede abrir la puerta a vulnerabilidades de tipo SSRF,
+        al permitir que el usuario controle qué recursos externos o internos solicita el propio servidor. </p>
+    </article>
+    <script>
+      console.log("Security level:", security());
+      switch (security()) {
+        case 2:
+          // Caso muy vulnerable 
+          loadNavigationVeryInsecure(undefined, "sqlInjectionExample.html", "/frontend/src/igomis");
+          break;
+        case 1:
+          //caso vulnerable
+          loadNavigation(undefined, undefined, "./sqlInjectionExample.html", "http://localhost:1234/igomis/sqlInjectionExample.html");
+          break;
+        default:
+          // Caso seguro
+          loadNavigation(undefined, undefined, "./sqlInjectionExample.html", "/igomis/sqlInjectionExample.html");
+          break;
+      }
+    </script>
+  </main>
+</body>
+
+</html>

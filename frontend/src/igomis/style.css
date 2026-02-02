@@ -1,0 +1,37 @@
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #ddd;
+    font-family: sans-serif;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    max-width: 45%;
+}
+
+.nav-label {
+    font-weight: bold;
+    color: #0055aa;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.nav-title {
+    font-size: 0.85rem;
+    color: #000000;
+    margin-top: 0.25rem;
+}
+
+article {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #ddd;
+}

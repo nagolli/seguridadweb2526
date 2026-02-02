@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo de vulnerabilidad SQL Injection</title>
+    <!-- Agrega estilos con bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style.css">
+    <script src="navigation.js"></script>
+    <script src="security.js"></script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../index.html">Seguridad Web</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            SSRF
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../ssrf01.html">Ejemplo01</a></li>
+                            <li><a class="dropdown-item" href="#">Opción 2</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Opción 3</a></li>
+                            <li><a class="dropdown-item" href="./ssrfExample.html">Ignacio Gomis Lli</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Copilot: Dime, oops, esto esta bajo construcción, pero hazlo bonito-->
+    <main>
+        <article>
+            Ups, creo que aún tengo que implementar este ejemplo de SQL Injection. Vuelve más tarde :)
+        </article>
+        <script>
+            switch (security()) {
+                case 2:
+                    // Caso muy vulnerable 
+                    loadNavigationVeryInsecure("ssrfExample.html", undefined, "/frontend/src/igomis");
+                    break;
+                case 1:
+                    //caso vulnerable
+                    loadNavigation("./ssrfExample.html", "http://localhost:1234/igomis/ssrfExample.html", undefined, undefined);
+                    break;
+                default:
+                    // Caso seguro
+                    loadNavigation("./ssrfExample.html", "/igomis/ssrfExample.html", undefined, undefined);
+                    break;
+            }
+        </script>
+    </main>
+
+</body>
+
+</html>
